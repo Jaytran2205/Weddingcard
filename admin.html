@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý thiệp cưới</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <main class="admin-wrap">
+    <header class="admin-hero card">
+      <div>
+        <h1>Wedding Admin Dashboard</h1>
+        <p>Quản lý nội dung thiệp, ảnh, RSVP và lời chúc trong một trang quản trị riêng.</p>
+      </div>
+      <a class="go-site" href="https://wedding-1748b.web.app/" target="_blank" rel="noreferrer">Mở thiệp cưới</a>
+    </header>
+
+    <section class="stats">
+      <article class="stat-card">
+        <p>Trường nội dung</p>
+        <h3 id="contentFieldsCount">0</h3>
+      </article>
+      <article class="stat-card">
+        <p>Lượt RSVP</p>
+        <h3 id="rsvpCount">0</h3>
+      </article>
+      <article class="stat-card">
+        <p>Lời chúc</p>
+        <h3 id="wishCount">0</h3>
+      </article>
+    </section>
+
+    <section class="card content-card">
+      <h2>Cập nhật nội dung thiệp</h2>
+      <form id="contentForm" class="form-grid">
+        <label>Tiêu đề nhỏ
+          <input name="eyebrow" type="text" />
+        </label>
+        <label>Tên cô dâu
+          <input id="brideName" name="brideName" type="text" />
+        </label>
+        <label>Tên chú rể
+          <input id="groomName" name="groomName" type="text" />
+        </label>
+        <label>Dòng ngày giờ hiển thị
+          <input id="dateText" name="heroDateText" type="text" />
+        </label>
+        <label>Ảnh bìa Hero (URL)
+          <input name="heroCoverImage" type="url" />
+        </label>
+        <label>Ngày giờ đếm ngược (ISO)
+          <input name="eventDateISO" type="text" placeholder="2025-12-13T18:30:00+07:00" />
+        </label>
+        <label>Địa điểm tóm tắt
+          <input name="heroSubText" type="text" />
+        </label>
+        <label>Bố chú rể
+          <input name="groomFather" type="text" />
+        </label>
+        <label>Mẹ chú rể
+          <input name="groomMother" type="text" />
+        </label>
+        <label>Quê chú rể
+          <input name="groomHome" type="text" />
+        </label>
+        <label>Bố cô dâu
+          <input name="brideFather" type="text" />
+        </label>
+        <label>Mẹ cô dâu
+          <input name="brideMother" type="text" />
+        </label>
+        <label>Quê cô dâu
+          <input name="brideHome" type="text" />
+        </label>
+        <label class="full">Story
+          <textarea name="storyText" rows="4"></textarea>
+        </label>
+        <label>Timeline 1 (Giờ)
+          <input name="timeline1Time" type="text" />
+        </label>
+        <label>Timeline 1 (Nội dung)
+          <input name="timeline1Text" type="text" />
+        </label>
+        <label>Timeline 2 (Giờ)
+          <input name="timeline2Time" type="text" />
+        </label>
+        <label>Timeline 2 (Nội dung)
+          <input name="timeline2Text" type="text" />
+        </label>
+        <label>Timeline 3 (Giờ)
+          <input name="timeline3Time" type="text" />
+        </label>
+        <label>Timeline 3 (Nội dung)
+          <input name="timeline3Text" type="text" />
+        </label>
+        <label>Tiêu đề vị trí
+          <input name="locationTitle" type="text" />
+        </label>
+        <label class="full">Địa chỉ vị trí
+          <input name="locationAddress" type="text" />
+        </label>
+        <label class="full">Link embed bản đồ (Google Maps embed)
+          <input name="locationMapEmbed" type="url" />
+        </label>
+        <label class="full">Link mở Google Maps
+          <input name="locationMapLink" type="url" />
+        </label>
+        <label>Nút chỉ đường
+          <input name="locationButtonText" type="text" />
+        </label>
+        <label class="full">Địa điểm chi tiết
+          <input name="venueText" type="text" />
+        </label>
+        <label>Footer dòng 1
+          <input name="footerLine1" type="text" />
+        </label>
+        <label>Footer dòng 2
+          <input name="footerLine2" type="text" />
+        </label>
+        <label>Ảnh Thankyou (URL)
+          <input name="thankyouImage" type="url" />
+        </label>
+        <label>Nút lời chúc
+          <input name="wishButtonText" type="text" />
+        </label>
+        <label>Tiêu đề popup quà mừng
+          <input name="giftModalTitle" type="text" />
+        </label>
+        <label>Dòng phụ popup quà mừng
+          <input name="giftModalSubtitle" type="text" />
+        </label>
+
+        <label>Tên tài khoản cô dâu
+          <input name="brideAccountName" type="text" />
+        </label>
+        <label>Ngân hàng cô dâu
+          <input name="brideBankName" type="text" />
+        </label>
+        <label>Số tài khoản cô dâu
+          <input name="brideAccountNumber" type="text" />
+        </label>
+        <label>QR cô dâu (URL)
+          <input name="brideQrImage" type="url" />
+        </label>
+
+        <label>Tên tài khoản chú rể
+          <input name="groomAccountName" type="text" />
+        </label>
+        <label>Ngân hàng chú rể
+          <input name="groomBankName" type="text" />
+        </label>
+        <label>Số tài khoản chú rể
+          <input name="groomAccountNumber" type="text" />
+        </label>
+        <label>QR chú rể (URL)
+          <input name="groomQrImage" type="url" />
+        </label>
+        <label class="full">Nhạc nền (URL mp3, có thể để trống)
+          <input name="musicUrl" type="url" />
+        </label>
+
+        <label>Ảnh 1 (URL)
+          <input name="gallery1" type="url" />
+        </label>
+        <label>Ảnh 2 (URL)
+          <input name="gallery2" type="url" />
+        </label>
+        <label>Ảnh 3 (URL)
+          <input name="gallery3" type="url" />
+        </label>
+        <label>Ảnh 4 (URL)
+          <input name="gallery4" type="url" />
+        </label>
+        <label>Ảnh 5 (URL)
+          <input name="gallery5" type="url" />
+        </label>
+        <label>Ảnh 6 (URL)
+          <input name="gallery6" type="url" />
+        </label>
+
+        <div class="actions full">
+          <button id="saveBtn" type="submit">Lưu nội dung</button>
+          <button type="button" id="resetDefault" class="ghost">Khôi phục mặc định</button>
+          <button type="button" id="clearAllData" class="danger">⚠️ Xóa toàn bộ localStorage</button>
+        </div>
+      </form>
+      <p id="contentMessage" class="message"></p>
+    </section>
+
+    <section class="card table-card">
+      <div class="rsvp-head">
+        <h2>Danh sách xác nhận tham dự</h2>
+        <button id="clearRsvp" class="danger" type="button">Xóa toàn bộ</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Họ tên</th>
+              <th>Tham dự</th>
+              <th>Số người</th>
+              <th>Thời gian gửi</th>
+            </tr>
+          </thead>
+          <tbody id="rsvpRows"></tbody>
+        </table>
+      </div>
+      <p id="rsvpEmpty" class="message"></p>
+    </section>
+
+    <section class="card table-card">
+      <div class="rsvp-head">
+        <h2>Danh sách lời chúc</h2>
+        <button id="clearWishes" class="danger" type="button">Xóa toàn bộ</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tên</th>
+              <th>Lời chúc</th>
+              <th>Thời gian gửi</th>
+            </tr>
+          </thead>
+          <tbody id="wishRows"></tbody>
+        </table>
+      </div>
+      <p id="wishEmpty" class="message"></p>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot, collection, query, orderBy } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDkJYA7SRc6TMn4i6PU66yfauF1HvPjTCE",
+      authDomain: "wedding-1748b.firebaseapp.com",
+      projectId: "wedding-1748b"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const docRef = doc(db, "settings", "main");
+    const contentForm = document.getElementById("contentForm");
+    const contentFieldsCount = document.getElementById("contentFieldsCount");
+    const rsvpRows = document.getElementById("rsvpRows");
+    const wishRows = document.getElementById("wishRows");
+    const rsvpCount = document.getElementById("rsvpCount");
+    const wishCount = document.getElementById("wishCount");
+    const rsvpEmpty = document.getElementById("rsvpEmpty");
+    const wishEmpty = document.getElementById("wishEmpty");
+
+    onSnapshot(docRef, (snap) => {
+      if (!snap.exists()) {
+        return;
+      }
+
+      const data = snap.data();
+
+      Object.entries(data).forEach(([key, value]) => {
+        const input = contentForm.elements.namedItem(key);
+        if (input) {
+          input.value = value || "";
+        }
+      });
+
+      const filled = Object.values(data).filter((value) => {
+        return typeof value === "string" && value.trim().length > 0;
+      }).length;
+      contentFieldsCount.textContent = String(filled);
+    });
+
+    contentForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(contentForm);
+      const data = {};
+
+      formData.forEach((value, key) => {
+        const normalized = value.toString().trim();
+        if (normalized.length > 0) {
+          data[key] = normalized;
+        }
+      });
+
+      if (data.heroDateText) {
+        data.dateText = data.heroDateText;
+      }
+
+      try {
+        await setDoc(docRef, data, { merge: true });
+        alert("Saved to cloud ✅");
+      } catch (error) {
+        alert("Save failed: " + error.message);
+      }
+    });
+
+    const rsvpQuery = query(collection(db, "rsvp"), orderBy("createdAt", "desc"));
+    onSnapshot(rsvpQuery, (snapshot) => {
+      rsvpRows.innerHTML = "";
+      if (snapshot.empty) {
+        rsvpCount.textContent = "0";
+        rsvpEmpty.textContent = "Chưa có ai gửi xác nhận tham dự.";
+        return;
+      }
+
+      rsvpEmpty.textContent = "";
+      let count = 0;
+      snapshot.forEach((docSnap) => {
+        count += 1;
+        const entry = docSnap.data();
+        const tr = document.createElement("tr");
+        const attendText = entry.attending === "yes" ? "Có" : "Không";
+        const createdDate = entry.createdAt?.toDate?.() || new Date(entry.createdAt || Date.now());
+        tr.innerHTML = `
+          <td>${entry.name || ""}</td>
+          <td>${attendText}</td>
+          <td>${entry.guests || ""}</td>
+          <td>${new Date(createdDate).toLocaleString("vi-VN")}</td>
+        `;
+        rsvpRows.appendChild(tr);
+      });
+      rsvpCount.textContent = String(count);
+    });
+
+    const wishesQuery = query(collection(db, "wishes"), orderBy("createdAt", "desc"));
+    onSnapshot(wishesQuery, (snapshot) => {
+      wishRows.innerHTML = "";
+      if (snapshot.empty) {
+        wishCount.textContent = "0";
+        wishEmpty.textContent = "Chưa có lời chúc nào.";
+        return;
+      }
+
+      wishEmpty.textContent = "";
+      let count = 0;
+      snapshot.forEach((docSnap) => {
+        count += 1;
+        const entry = docSnap.data();
+        const tr = document.createElement("tr");
+        const createdDate = entry.createdAt?.toDate?.() || new Date(entry.createdAt || Date.now());
+        tr.innerHTML = `
+          <td>${entry.name || ""}</td>
+          <td>${entry.message || ""}</td>
+          <td>${new Date(createdDate).toLocaleString("vi-VN")}</td>
+        `;
+        wishRows.appendChild(tr);
+      });
+      wishCount.textContent = String(count);
+    });
+  </script>
+</body>
+</html>

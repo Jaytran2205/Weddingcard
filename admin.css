@@ -1,0 +1,257 @@
+:root {
+  --bg: #0d0d0d;
+  --card: #1a1a1a;
+  --line: #333333;
+  --line-2: #2a2a2a;
+  --text: #e0e0e0;
+  --muted: #9e9e9e;
+  --accent: #c9956f;
+  --accent-strong: #a67c52;
+  --danger: #d97777;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+}
+
+.admin-wrap {
+  width: min(1220px, calc(100% - 24px));
+  margin: 16px auto 30px;
+  display: grid;
+  gap: 14px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.admin-hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  background: linear-gradient(125deg, #1f1f1f 0%, #262626 100%);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+}
+
+.admin-hero h1 {
+  font-size: clamp(1.55rem, 2.4vw, 2rem);
+}
+
+.admin-hero p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.go-site {
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 8px 16px rgba(141, 99, 53, 0.24);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat-card {
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: #242424;
+  padding: 14px;
+}
+
+.stat-card p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04rem;
+}
+
+.stat-card h3 {
+  margin-top: 4px;
+  font-size: 1.7rem;
+}
+
+.content-card h2,
+.table-card h2 {
+  margin-bottom: 12px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+textarea {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  color: var(--text);
+  background: #242424;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid rgba(201, 149, 111, 0.35);
+  border-color: var(--accent);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.ghost {
+  background: #242424;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+button.danger {
+  background: linear-gradient(135deg, #b34b4b, var(--danger));
+}
+
+.message {
+  min-height: 22px;
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+
+.rsvp-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.table-wrap {
+  overflow: auto;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1a1a1a;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line-2);
+  text-align: left;
+  padding: 10px 8px;
+  font-size: 0.9rem;
+  vertical-align: top;
+}
+
+th {
+  background: #232323;
+  color: var(--muted);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+}
+
+td {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 980px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .admin-wrap {
+    width: calc(100% - 14px);
+    margin-top: 8px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .admin-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rsvp-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  th,
+  td {
+    font-size: 0.83rem;
+    padding: 8px 6px;
+  }
+}

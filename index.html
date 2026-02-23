@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thành Thu Wedding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="pre-open">
+  <div class="door-intro" id="doorIntro" aria-hidden="false">
+    <div class="intro-side left"></div>
+    <div class="intro-side right"></div>
+    <div class="door-center">
+      <button id="openInvitationBtn" class="envelope-trigger" type="button" aria-label="Bấm vào thiệp để mở">
+        <span class="envelope-shadow"></span>
+        <span class="envelope-body"></span>
+        <span class="envelope-flap"></span>
+        <span class="envelope-seal">♡</span>
+      </button>
+      <p class="tap-icon">☟</p>
+      <p class="door-title">-Bấm vào thiệp để mở-</p>
+    </div>
+  </div>
+
+  <div class="overlay-pattern"></div>
+  <div class="petals" id="petals"></div>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <main class="phone-shell">
+    <header class="hero reveal">
+      <div class="hero-cover" data-bg-field="heroCoverImage"></div>
+      <div class="hero-content">
+        <p class="eyebrow" data-field="eyebrow">Save our date</p>
+        <h1 id="coupleName"><span data-field="brideName">KHÁNH TRANG</span> <em>&</em> <span data-field="groomName">TIẾN THÀNH</span></h1>
+        <p class="hero-date" id="dateText" data-field="heroDateText">18:30 · THỨ BẢY · 13 THÁNG 12, 2025</p>
+        <p class="hero-sub" data-field="heroSubText">Hôn lễ được tổ chức tại Trung tâm Hội nghị - Tiệc cưới Âu Lạc Thịnh</p>
+      </div>
+    </header>
+
+    <section class="block invitation-card reveal glass-card ornate-frame">
+      <h2>KÍNH MỜI</h2>
+      <p>Gia đình hai bên trân trọng kính mời quý khách đến chung vui.</p>
+      <div class="families">
+        <article>
+          <h3 data-field="groomSideTitle">Nhà Trai</h3>
+          <p data-field="groomFather">Ông. Tô Văn Hoà</p>
+          <p data-field="groomMother">Bà. Phạm Thị Vân Anh</p>
+          <p data-field="groomHome">Khánh Hoà</p>
+        </article>
+        <article>
+          <h3 data-field="brideSideTitle">Nhà Gái</h3>
+          <p data-field="brideFather">Ông. Nguyễn Văn Thắng</p>
+          <p data-field="brideMother">Bà. Nguyễn Thị Hiền</p>
+          <p data-field="brideHome">Phú Thọ</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block couple reveal glass-card ornate-frame">
+      <h2>All of me loves all of you</h2>
+      <div class="couple-grid">
+        <article>
+          <p class="label">Cô dâu</p>
+          <h3 data-field="brideName">Khánh Trang</h3>
+        </article>
+        <article>
+          <p class="label">Chú rể</p>
+          <h3 data-field="groomName">Tiến Thành</h3>
+        </article>
+      </div>
+      <p class="story" data-field="storyText">Mọi thứ bắt đầu từ một lời chào giản đơn, nhưng đã thay đổi cả cuộc đời chúng tôi.</p>
+    </section>
+
+    <section class="block schedule reveal glass-card ornate-frame">
+      <h2>Timeline</h2>
+      <ul>
+        <li><span data-field="timeline1Time">17:30</span><span data-field="timeline1Text">Đón khách</span></li>
+        <li><span data-field="timeline2Time">18:30</span><span data-field="timeline2Text">Làm lễ</span></li>
+        <li><span data-field="timeline3Time">18:45</span><span data-field="timeline3Text">Khai tiệc</span></li>
+      </ul>
+      <p class="venue" data-field="venueText">Sảnh Cổ Loa · Âu Lạc Thịnh, 99 Nguyễn Xiển, Hà Nội</p>
+    </section>
+
+    <section class="block countdown-wrap reveal glass-card ornate-frame">
+      <h2>Countdown</h2>
+      <div class="countdown" id="countdown">
+        <div><strong id="days">0</strong><span>Ngày</span></div>
+        <div><strong id="hours">0</strong><span>Giờ</span></div>
+        <div><strong id="minutes">0</strong><span>Phút</span></div>
+        <div><strong id="seconds">0</strong><span>Giây</span></div>
+      </div>
+    </section>
+
+    <section class="block album reveal glass-card ornate-frame">
+      <h2>Album Love</h2>
+      <div class="gallery">
+        <figure class="photo-card"><img data-field="gallery1" src="" alt="Ảnh cưới 1" /></figure>
+        <figure class="photo-card"><img data-field="gallery2" src="" alt="Ảnh cưới 2" /></figure>
+        <figure class="photo-card"><img data-field="gallery3" src="" alt="Ảnh cưới 3" /></figure>
+        <figure class="photo-card"><img data-field="gallery4" src="" alt="Ảnh cưới 4" /></figure>
+        <figure class="photo-card"><img data-field="gallery5" src="" alt="Ảnh cưới 5" /></figure>
+        <figure class="photo-card"><img data-field="gallery6" src="" alt="Ảnh cưới 6" /></figure>
+      </div>
+    </section>
+
+    <section class="block location reveal glass-card ornate-frame">
+      <h2 data-field="locationTitle">Vị trí tổ chức</h2>
+      <p data-field="locationAddress">Sảnh Cổ Loa · Âu Lạc Thịnh, 99 Nguyễn Xiển, Hà Nội</p>
+      <div class="map-wrap">
+        <iframe
+          id="mapFrame"
+          src="https://maps.google.com/maps?q=99%20Nguy%E1%BB%85n%20Xi%E1%BB%83n%20H%C3%A0%20N%E1%BB%99i&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Bản đồ địa điểm cưới"
+        ></iframe>
+      </div>
+      <a id="mapLinkBtn" class="map-link-btn" href="https://maps.google.com/?q=99+Nguy%E1%BB%85n+Xi%E1%BB%83n+H%C3%A0+N%E1%BB%99i" target="_blank" rel="noreferrer" data-field="locationButtonText">Mở Google Maps</a>
+    </section>
+
+    <section class="block rsvp reveal glass-card ornate-frame" id="rsvpSection">
+      <h2>Xác nhận tham dự</h2>
+      <p>Hãy xác nhận sự có mặt để chúng mình chuẩn bị đón tiếp chu đáo nhất.</p>
+      <form id="rsvpForm">
+        <input type="text" name="name" placeholder="Họ và tên" required />
+        <select name="attendance" required>
+          <option value="">Bạn sẽ tham dự chứ?</option>
+          <option value="yes">Có, tôi sẽ tham dự</option>
+          <option value="no">Tôi bận, rất tiếc không thể tham dự</option>
+        </select>
+        <input type="number" name="guests" min="1" max="10" placeholder="Số lượng người tham dự" required />
+        <button type="submit">Gửi xác nhận</button>
+      </form>
+      <p id="formMessage" class="form-message" aria-live="polite"></p>
+    </section>
+
+    <section class="block wishes reveal glass-card ornate-frame" id="wishSection">
+      <h2>Gửi lời chúc</h2>
+      <p>Để lại vài lời yêu thương cho cô dâu chú rể nhé 💌</p>
+      <form id="wishForm">
+        <input type="text" name="name" placeholder="Tên của bạn" required />
+        <textarea name="message" rows="3" placeholder="Lời chúc của bạn" required></textarea>
+        <button type="submit">Gửi lời chúc</button>
+      </form>
+      <p id="wishMessage" class="form-message" aria-live="polite"></p>
+      <div class="wish-list" id="wishList"></div>
+    </section>
+
+    <section class="thankyou reveal" data-bg-field="thankyouImage">
+      <div class="thankyou-mask">
+        <p data-field="footerLine1">Cảm ơn quý khách đã dành tình cảm cho chúng mình.</p>
+        <p data-field="footerLine2">Sự hiện diện của quý khách chính là món quà ý nghĩa nhất.</p>
+        <h2>Thankyou !</h2>
+      </div>
+    </section>
+  </main>
+
+  <div class="floating-actions">
+    <button id="musicBtn" class="fab music" aria-label="Âm nhạc">♪</button>
+    <button id="giftBtn" class="fab gift pulse" aria-label="Gửi quà mừng">🎁</button>
+    <button id="topBtn" class="fab" aria-label="Lên đầu trang">✕</button>
+  </div>
+
+  <button id="wishBtn" class="wish-btn" data-field="wishButtonText">Gửi lời chúc...</button>
+
+  <div class="gift-modal" id="giftModal" aria-hidden="true">
+    <div class="gift-backdrop" id="giftBackdrop"></div>
+    <div class="gift-dialog">
+      <button class="modal-close" id="closeGiftModal" aria-label="Đóng">✕</button>
+      <p class="gift-title" data-field="giftModalTitle">QR Chuyển Khoản</p>
+      <h3 class="gift-sub" data-field="giftModalSubtitle">Gửi Quà Mừng</h3>
+      <p class="gift-hint">Quét QR code để gửi yêu thương trực tiếp tới:</p>
+      <div class="gift-grid">
+        <article class="gift-card bride">
+          <h4>Cô dâu</h4>
+          <img data-field="brideQrImage" src="" alt="QR cô dâu" />
+          <p data-field="brideAccountName">Tô Thị Khánh Trang</p>
+          <p data-field="brideBankName">Vietcombank</p>
+          <p class="account-no" data-field="brideAccountNumber">9585689776</p>
+          <button type="button" class="copy-btn" data-copy-target="brideAccountNumber">Sao chép số TK</button>
+        </article>
+        <article class="gift-card groom">
+          <h4>Chú rể</h4>
+          <img data-field="groomQrImage" src="" alt="QR chú rể" />
+          <p data-field="groomAccountName">Nguyễn Tiến Thành</p>
+          <p data-field="groomBankName">MB Bank</p>
+          <p class="account-no" data-field="groomAccountNumber">0868947096</p>
+          <button type="button" class="copy-btn" data-copy-target="groomAccountNumber">Sao chép số TK</button>
+        </article>
+      </div>
+      <p class="copy-message" id="copyMessage"></p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+    import { getFirestore, doc, onSnapshot, collection, addDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDkJYA7SRc6TMn4i6PU66yfauF1HvPjTCE",
+      authDomain: "wedding-1748b.firebaseapp.com",
+      projectId: "wedding-1748b"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const rsvpForm = document.getElementById("rsvpForm");
+    const formMessage = document.getElementById("formMessage");
+    const wishForm = document.getElementById("wishForm");
+    const wishMessage = document.getElementById("wishMessage");
+    const wishList = document.getElementById("wishList");
+    const mapFrame = document.getElementById("mapFrame");
+    const mapLinkBtn = document.getElementById("mapLinkBtn");
+
+    onSnapshot(doc(db, "settings", "main"), (snap) => {
+      if (!snap.exists()) return;
+
+      const data = snap.data();
+      const brideName = data.brideName || "";
+      const groomName = data.groomName || "";
+      const dateText = data.dateText || data.heroDateText || "";
+
+      document.querySelectorAll("[data-field]").forEach((node) => {
+        const key = node.dataset.field;
+        const value = data[key];
+        if (!value) return;
+        if (node.tagName === "IMG") {
+          node.src = value;
+        } else {
+          node.textContent = value;
+        }
+      });
+
+      document.querySelectorAll("[data-bg-field]").forEach((node) => {
+        const key = node.dataset.bgField;
+        const value = data[key];
+        if (value) {
+          node.style.backgroundImage = `url('${value}')`;
+        }
+      });
+
+      document.querySelectorAll('[data-field="brideName"]').forEach((node) => {
+        node.textContent = brideName;
+      });
+
+      document.querySelectorAll('[data-field="groomName"]').forEach((node) => {
+        node.textContent = groomName;
+      });
+
+      document.querySelectorAll('[data-field="heroDateText"]').forEach((node) => {
+        node.textContent = dateText;
+      });
+
+      document.getElementById("coupleName").innerText =
+        brideName + " & " + groomName;
+
+      document.getElementById("dateText").innerText =
+        dateText;
+
+      document.title = brideName && groomName
+        ? `${brideName} & ${groomName} Wedding`
+        : "Thành Thu Wedding";
+
+      if (mapFrame && data.locationMapEmbed) {
+        mapFrame.src = data.locationMapEmbed;
+      }
+
+      if (mapLinkBtn && data.locationMapLink) {
+        mapLinkBtn.href = data.locationMapLink;
+      }
+    });
+
+    const wishesQuery = query(collection(db, "wishes"), orderBy("createdAt", "desc"));
+    onSnapshot(wishesQuery, (snapshot) => {
+      if (!wishList) return;
+      wishList.innerHTML = "";
+
+      if (snapshot.empty) {
+        wishList.innerHTML = '<div class="wish-item"><h4>Chưa có lời chúc</h4><p>Hãy là người đầu tiên gửi lời chúc nhé.</p></div>';
+        return;
+      }
+
+      snapshot.docs.slice(0, 30).forEach((docSnap) => {
+        const entry = docSnap.data();
+        const item = document.createElement("article");
+        item.className = "wish-item";
+        const createdDate = entry.createdAt?.toDate?.() || new Date(entry.createdAt || Date.now());
+        const formattedDate = new Date(createdDate).toLocaleString("vi-VN");
+        item.innerHTML = `
+          <h4>${entry.name || "Khách mời"}</h4>
+          <p>${entry.message || ""}</p>
+          <time>${formattedDate}</time>
+        `;
+        wishList.appendChild(item);
+      });
+    });
+
+    if (rsvpForm) {
+      rsvpForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const formData = new FormData(rsvpForm);
+        const name = formData.get("name")?.toString().trim();
+        const attendance = formData.get("attendance")?.toString();
+        const guests = parseInt(formData.get("guests"), 10) || 0;
+
+        if (!name || !attendance || !guests) {
+          if (formMessage) formMessage.textContent = "Vui lòng điền đầy đủ thông tin.";
+          return;
+        }
+
+        try {
+          await addDoc(collection(db, "rsvp"), {
+            name,
+            attending: attendance,
+            guests,
+            createdAt: new Date(),
+          });
+
+          if (formMessage) {
+            formMessage.textContent = attendance === "yes"
+              ? `Cảm ơn ${name}! Hẹn gặp bạn tại lễ cưới 💛`
+              : `Cảm ơn ${name} đã phản hồi. Chúng mình rất trân trọng!`;
+          }
+          rsvpForm.reset();
+        } catch (error) {
+          if (formMessage) formMessage.textContent = "❌ Lỗi gửi RSVP: " + error.message;
+        }
+      });
+    }
+
+    if (wishForm) {
+      wishForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const formData = new FormData(wishForm);
+        const name = formData.get("name")?.toString().trim();
+        const message = formData.get("message")?.toString().trim();
+
+        if (!name || !message) {
+          if (wishMessage) wishMessage.textContent = "Vui lòng nhập đầy đủ tên và lời chúc.";
+          return;
+        }
+
+        try {
+          await addDoc(collection(db, "wishes"), {
+            name,
+            message,
+            createdAt: new Date(),
+          });
+
+          if (wishMessage) wishMessage.textContent = "Cảm ơn bạn đã gửi lời chúc 💖";
+          wishForm.reset();
+        } catch (error) {
+          if (wishMessage) wishMessage.textContent = "❌ Lỗi gửi lời chúc: " + error.message;
+        }
+      });
+    }
+  </script>
+
+  <script>
+    let interactiveStarted = false;
+
+    function setupReveal() {
+      const nodes = document.querySelectorAll(".reveal");
+      if (!nodes.length) return;
+
+      if (!("IntersectionObserver" in window)) {
+        nodes.forEach((node) => node.classList.add("visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.14 }
+      );
+
+      nodes.forEach((node) => observer.observe(node));
+    }
+
+    function setupPetals() {
+      const petals = document.getElementById("petals");
+      if (!petals) return;
+
+      const isMobile = window.matchMedia("(max-width: 560px)").matches;
+      const maxPetals = isMobile ? 8 : 14;
+      const spawnInterval = isMobile ? 1200 : 760;
+
+      function spawnPetal() {
+        if (petals.childElementCount >= maxPetals) return;
+
+        const petal = document.createElement("span");
+        petal.className = "petal";
+        petal.style.left = `${Math.random() * 100}%`;
+        petal.style.setProperty("--drift", `${(Math.random() - 0.5) * 120}px`);
+
+        const fallDuration = 9 + Math.random() * 5;
+        const swayDuration = 2.4 + Math.random() * 2;
+        const size = 10 + Math.random() * 8;
+
+        petal.style.animationDuration = `${fallDuration}s, ${swayDuration}s`;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${Math.max(7, size - 2)}px`;
+
+        petals.appendChild(petal);
+
+        setTimeout(() => {
+          petal.remove();
+        }, (fallDuration + 0.6) * 1000);
+      }
+
+      const initial = isMobile ? 3 : 6;
+      for (let i = 0; i < initial; i += 1) {
+        setTimeout(spawnPetal, i * 220);
+      }
+
+      setInterval(spawnPetal, spawnInterval);
+    }
+
+    function setupScrollUI() {
+      const progressBar = document.getElementById("progressBar");
+      const topBtn = document.getElementById("topBtn");
+      const wishBtn = document.getElementById("wishBtn");
+      const wishSection = document.getElementById("wishSection");
+
+      function onScroll() {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? (window.scrollY / max) * 100 : 0;
+        if (progressBar) {
+          progressBar.style.width = `${Math.max(0, Math.min(100, ratio))}%`;
+        }
+        if (topBtn) {
+          topBtn.style.opacity = window.scrollY > 220 ? "1" : "0.45";
+        }
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      if (topBtn) {
+        topBtn.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      if (wishBtn && wishSection) {
+        wishBtn.addEventListener("click", () => {
+          wishSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+    }
+
+    function setupGiftModal() {
+      const giftModal = document.getElementById("giftModal");
+      const giftBtn = document.getElementById("giftBtn");
+      const closeGiftModal = document.getElementById("closeGiftModal");
+      const giftBackdrop = document.getElementById("giftBackdrop");
+      const copyButtons = document.querySelectorAll(".copy-btn");
+      const copyMessage = document.getElementById("copyMessage");
+
+      if (!giftModal || !giftBtn || !closeGiftModal || !giftBackdrop) return;
+
+      function openModal() {
+        giftModal.classList.add("open");
+        giftModal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeModal() {
+        giftModal.classList.remove("open");
+        giftModal.setAttribute("aria-hidden", "true");
+      }
+
+      giftBtn.addEventListener("click", openModal);
+      closeGiftModal.addEventListener("click", closeModal);
+      giftBackdrop.addEventListener("click", closeModal);
+
+      copyButtons.forEach((button) => {
+        button.addEventListener("click", async () => {
+          const key = button.dataset.copyTarget;
+          const target = document.querySelector(`[data-field="${key}"]`);
+          const value = target?.textContent?.trim();
+          if (!value) return;
+
+          try {
+            await navigator.clipboard.writeText(value);
+            if (copyMessage) copyMessage.textContent = `Đã sao chép số tài khoản: ${value}`;
+          } catch {
+            if (copyMessage) copyMessage.textContent = "Không thể sao chép tự động. Bạn hãy sao chép thủ công.";
+          }
+        });
+      });
+    }
+
+    function setupHeroParallax() {
+      const heroCover = document.querySelector(".hero-cover");
+      if (!heroCover) return;
+
+      window.addEventListener("scroll", () => {
+        const y = Math.min(20, window.scrollY * 0.05);
+        heroCover.style.transform = `scale(1.05) translate3d(0, ${y}px, 0)`;
+      }, { passive: true });
+    }
+
+    function startInteractiveFeatures() {
+      if (interactiveStarted) return;
+      interactiveStarted = true;
+      setupReveal();
+      setupPetals();
+      setupScrollUI();
+      setupGiftModal();
+      setupHeroParallax();
+    }
+
+    function finalizeIntroOpen() {
+      const introNode = document.getElementById("doorIntro");
+      if (introNode) {
+        introNode.classList.add("opened");
+        introNode.setAttribute("aria-hidden", "true");
+        setTimeout(() => {
+          introNode.remove();
+        }, 420);
+      }
+      document.body.classList.remove("pre-open");
+      document.body.classList.add("opened-entry");
+      setTimeout(() => document.body.classList.remove("opened-entry"), 1100);
+      sessionStorage.setItem("wedding_intro_opened", "1");
+      startInteractiveFeatures();
+    }
+
+    document.addEventListener("submit", (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLFormElement)) return;
+      if (target.id === "rsvpForm" || target.id === "wishForm") {
+        event.preventDefault();
+      }
+    }, true);
+
+    const intro = document.getElementById("doorIntro");
+    const openButton = document.getElementById("openInvitationBtn");
+    const introOpenedInSession = sessionStorage.getItem("wedding_intro_opened") === "1";
+
+    if (introOpenedInSession) {
+      finalizeIntroOpen();
+    }
+
+    if (!introOpenedInSession && intro && openButton) {
+      openButton.addEventListener("click", () => {
+        intro.classList.add("opening");
+
+        setTimeout(() => {
+          finalizeIntroOpen();
+        }, 1180);
+      }, { once: true });
+      setTimeout(() => {
+        if (document.body.classList.contains("pre-open")) {
+          finalizeIntroOpen();
+        }
+      }, 7000);
+    } else if (!introOpenedInSession) {
+      finalizeIntroOpen();
+    }
+  </script>
+</body>
+</html>
